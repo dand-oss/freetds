@@ -551,6 +551,10 @@ config_write("
 endif(WIN32)
 
 set(lib_BASE ${lib_RT} ${CMAKE_THREAD_LIBS_INIT})
+if(APPLE)
+	# Darwin keeps iconv in its own libiconv, not in libSystem
+	set(lib_BASE ${lib_BASE} iconv)
+endif()
 if(EXISTS "${CMAKE_SOURCE_DIR}/iconv/lib/iconv.lib")
 	set(lib_BASE ${lib_BASE} ${CMAKE_THREAD_LIBS_INIT} "${CMAKE_SOURCE_DIR}/iconv/lib/iconv.lib")
 	config_write("#define HAVE_ICONV 1\n\n")
